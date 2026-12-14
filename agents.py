@@ -19,7 +19,7 @@ from tools import get_web_content, scrape_website_url
 
 #model setup
 # llm = ChatMistralAI(model="mistral-small-latest", temperature=0)
-llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
 
 
 
