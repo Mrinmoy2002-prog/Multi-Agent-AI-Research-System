@@ -105,9 +105,7 @@
 
 
 
-
 import os
-import time
 from dotenv import load_dotenv
 from rich import print
 
@@ -120,14 +118,11 @@ from langchain_core.output_parsers import StrOutputParser
 
 from tools import get_web_content, scrape_website_url
 
-# Load environment variables (like GROQ_API_KEY and MISTRAL_API_KEY) from .env
+# Load environment variables (such as GROQ_API_KEY and MISTRAL_API_KEY) from .env
 load_dotenv()
 
 # Keep tool responses around ~1,500 tokens so huge web dumps don't blow past the 8k TPM cap
 MAX_TOOL_CHARS = 6000
-
-# Pause briefly between stages so tokens from one step can clear the 60-second window
-STEP_COOLDOWN_SECONDS = 4
 
 
 # --- Model Setup ---
@@ -272,6 +267,3 @@ if __name__ == "__main__":
     research_summary = search_results["messages"][-1].content
     memory_state["research"] = research_summary
     print("\nSearch result:\n", research_summary)
-
-    # Give the rate-limit window a short breather before the next stage runs
-    time.sleep(STEP_COOLDOWN_SECONDS)
